@@ -19,6 +19,17 @@ outside the repository at `/private/tmp/openminion-upgrade-20261218`.
 
 ## Latest daily-consensus acceptance
 
+Recording follow-up against `3d8f0ddf`: the daily panel previously replaced its
+body on every polling refresh, collapsing evidence details. `daily.js` now uses
+a content key, matching the existing event-list pattern; a company/date/report
+change still rebuilds the body, while busy state and SDK status continue updating.
+Reviewed the complete three-line source delta and source-view navigation during
+recording. Quote validation, permissions and persistence are unchanged. The 35
+application tests, Ruff, JavaScript syntax, required `make lint` and diff checks
+passed again. The recording run `35d9ef4ec58344a999c748dce2e42cd5` reached the
+provider quota and preserved the earlier brief. The local edited demo explicitly
+labels that failure and the earlier real-model result as separate runs.
+
 Reviewed base `0bdf9fc8768e578a6b8394cae791bd13e4bdc7f9` plus the uncommitted
 `codex/equity-watch` working tree. Reviewed the complete daily delta in
 `models.py`, `investigate.py`, `app.py`, `store.py`, the CLI/HTTP owner, static
