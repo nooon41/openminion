@@ -173,7 +173,13 @@ class LLMCTLBridgeProvider(LLMProvider):
             == CORTENSOR_PORTAL_RETRY_DISABLED_REASON
         )
         self._preserve_provider_tool_arguments = is_cortensor_portal
-        max_retries = 0 if self.name == "cortensor" or is_cortensor_portal else 2
+        max_retries = (
+            0
+            if self.name == "cortensor"
+            or is_cortensor_portal
+            or provider_config.get("auth_mode") == "chatgpt"
+            else 2
+        )
         self.provider_retry_max_attempts = 1 if max_retries == 0 else None
 
         llmctl_config = {

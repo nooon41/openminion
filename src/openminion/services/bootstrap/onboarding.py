@@ -13,7 +13,7 @@ from openminion.base.config import (
     resolve_agent_config,
 )
 from openminion.base.config.env import EnvironmentConfig, resolve_environment_config
-from openminion.base.config.env.schema import EnvValidationResult, validate_for_provider
+from openminion.modules.llm.chatgpt import EnvValidationResult, validate_credentials
 from openminion.modules.llm.providers.factory import SUPPORTED_PROVIDERS
 from openminion.services.health.probes import (
     ProbeResult,
@@ -247,7 +247,7 @@ class OnboardingStatusService:
         supported_probe = probe_provider_supported(
             provider_name=provider_name, supported_providers=SUPPORTED_PROVIDERS
         )
-        provider_validation = validate_for_provider(
+        provider_validation = validate_credentials(
             provider_name=provider_name, env=env, config=config
         )
         provider_session = probe_provider_session(config, provider_name)

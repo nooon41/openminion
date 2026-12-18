@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Equity Watch — Research ledger</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/">e<span>·</span>w<span class="brand-name">Equity Watch</span></a>
+  <div class="side-label">RESEARCH WORKSPACE</div>
+  <a class="nav active" href="#overview"><span>◈</span> Company overview</a>
+  <a class="nav" href="#events"><span>≋</span> Events <b id="nav-count">0</b></a>
+  <a class="nav" href="#sources"><span>▤</span> Sources</a>
+  <a class="nav" href="#runs"><span>↗</span> Agent activity</a>
+  <div class="side-bottom"><span class="dot"></span> OPENMINION <span id="sdk">—</span><p>Research with traceable<br>sources and history.</p></div>
+</aside>
+<main>
+  <header><div><span class="breadcrumb">WORKSPACE</span><span class="slash">/</span> Company intelligence</div><div class="mode-switch"><button id="demo-mode">Demo</button><button id="live-mode" class="selected">Live sources</button></div></header>
+  <section id="overview" class="hero">
+    <div class="eyebrow">COMPANY RESEARCH · <span id="window">90 DAYS</span></div>
+    <label class="stock-picker">COMPANY <select id="stock" aria-label="Select stock"><option value="NVDA">NVDA · NVIDIA</option></select></label>
+    <div class="hero-line"><div><h1 id="company">Equity Watch</h1><p id="company-note">Loading workspace…</p></div><div class="actions"><button id="collect" class="secondary">Collect sources</button><button id="investigate" class="primary">Investigate news <span>↗</span></button></div></div>
+    <div id="mode-note" class="notice"></div>
+  </section>
+  <div id="error" class="error" hidden></div>
+  <section id="price-panel" class="panel price-panel">
+    <div class="section-top"><div><span class="eyebrow">PRICE &amp; NEWS</span><h2 id="price-title">Daily price history</h2></div><div class="chart-controls"><select id="price-period" aria-label="Chart period"><option value="1mo">1 month</option><option value="3mo" selected>3 months</option><option value="6mo">6 months</option><option value="1y">1 year</option></select><button id="refresh-prices" class="secondary">Refresh chart</button></div></div>
+    <div id="price-quote" class="price-quote" aria-live="polite"></div>
+    <div id="price-chart" class="price-chart" aria-live="polite">Loading prices…</div>
+    <div class="chart-legend"><span><i class="price-swatch"></i>Daily close</span><span><i class="event-swatch"></i>Daily consensus · material developments</span></div>
+    <p id="price-source" class="muted"></p><p id="chart-note" class="notice">Only generated daily briefs with assessed material developments appear here.</p>
+    <p class="muted">Potential relevance requires a specific new business development and supporting evidence. Daily bars use the market’s time zone. Markers use reported event dates; non-trading dates map to the next session. Markers do not establish what caused a price move. The latest daily bar may be incomplete.</p>
+    <div id="chart-selection" hidden></div>
+  </section>
+  <section class="stats"><div><span>ARCHIVED SOURCES</span><strong id="document-count">0</strong><small id="coverage">Coverage not yet measured</small></div><div><span>DAILY BRIEFS</span><strong id="event-count">0</strong><small>One saved consensus per company and date</small></div><div><span>STATUS</span><strong id="run-state" class="state-text">Ready</strong><small id="last-run">No investigations yet</small></div></section>
+  <section id="daily" class="brief panel"><div class="section-top"><div><span class="eyebrow">THE RESEARCH BRIEF</span><h2>Daily consensus</h2></div><span class="badge" id="brief-badge">Awaiting research</span></div><div class="daily-controls"><label for="brief-day">Publication date</label><input id="brief-day" type="date"><button id="generate-brief" class="primary">Generate daily brief ↗</button></div><div id="daily-history" class="muted"></div><p id="overview-text">Click Investigate news. The agent will read a publication, look for alternative sources and compare it with the company’s history.</p><div id="daily-body"></div><div id="limitations" class="muted"></div><p class="muted">New reports are written in English. Earlier saved reports and source quotations retain their original language.</p><div id="sdk-reply-box" class="notice" hidden><strong>Daily brief · SDK reply</strong><p id="sdk-reply"></p><small>A saved research report does not mean the runtime approved its financial conclusions. Citation checks, materiality assessments and final runtime checks are separate.</small></div></section>
+  <section id="events"><div class="section-top"><div><span class="eyebrow">EVENT LEDGER</span><h2>Events and evidence</h2></div><select id="status-filter" aria-label="Evidence status filter"><option value="material" selected>Potentially price-relevant</option><option value="all">All researched events</option><option value="corroborated">Corroborated</option><option value="conflicting">Conflicting</option><option value="issuer_statement">Company statements</option><option value="single_source">Single source</option><option value="unverified">Unverified</option></select></div><div id="event-list"></div></section>
+  <div class="bottom-grid"><section id="sources" class="panel"><div class="section-top"><div><span class="eyebrow">SOURCE LIBRARY</span><h2>Context from recent months</h2></div></div><p class="muted">The agent can access the document archive. An archived publication has not necessarily been verified.</p><div id="source-list"></div></section>
+  <section id="runs" class="panel"><div class="section-top"><div><span class="eyebrow">AGENT ACTIVITY</span><h2>Traceable research</h2></div><span class="pulse" id="pulse"></span></div><p class="muted" id="backend">OpenMinion · ChatGPT subscription connector</p><div id="activity-list"></div><div id="run-list"></div></section></div>
+  <footer>Facts and analytical hypotheses are shown separately. This research is not a price forecast. <span>Equity Watch / v0.1</span></footer>
+</main>
+<dialog id="document-dialog"><div class="section-top"><h2 id="document-title"></h2><button id="close-dialog" class="secondary">Close</button></div><p id="document-meta" class="muted"></p><a id="document-link" target="_blank" rel="noopener noreferrer" hidden>Open original ↗</a><pre id="document-text"></pre></dialog>
+<script src="/daily.js"></script><script src="/chart.js"></script><script src="/app.js"></script>
+</body></html>

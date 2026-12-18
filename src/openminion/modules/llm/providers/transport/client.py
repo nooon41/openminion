@@ -35,7 +35,8 @@ class ProviderHTTPClient:
 
     transport_name = "httpx_pool"
 
-    def __init__(self) -> None:
+    def __init__(self, *, follow_redirects: bool = True) -> None:
+        self._follow_redirects = follow_redirects
         self._client: httpx.Client | None = None
         self._lock = Lock()
 
@@ -83,7 +84,9 @@ class ProviderHTTPClient:
     def _get_client(self) -> httpx.Client:
         with self._lock:
             if self._client is None:
-                self._client = httpx.Client(follow_redirects=True, trust_env=True)
+                self._client = httpx.Client(
+                    follow_redirects=self._follow_redirects, trust_env=True
+                )
             return self._client
 
 

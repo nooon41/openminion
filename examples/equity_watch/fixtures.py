@@ -1,0 +1,60 @@
+"""Synthetic, dated source corpus; not claims about any real company."""
+
+DOCUMENTS = [
+    {
+        "url": "https://aster.example.test/october-outlook",
+        "title": "October outlook: expansion remains on track",
+        "published": "2026-10-08",
+        "kind": "issuer",
+        "origin_hint": "aster-october",
+        "text": "SYNTHETIC DEMO. Aster Compute is a fictional company. On October 8, 2026, Aster said: We expect the new assembly line to start shipments in December. Management maintained its annual revenue outlook and described customer demand as strong. This is a company statement, not an independent assessment.",
+    },
+    {
+        "url": "https://aster.example.test/november-results",
+        "title": "November results: one customer delays delivery",
+        "published": "2026-11-12",
+        "kind": "issuer",
+        "origin_hint": "aster-november",
+        "text": "SYNTHETIC DEMO. On November 12, 2026, Aster Compute said: One large customer has moved deliveries from December into the next quarter. The company maintained its annual revenue outlook. Management said the assembly line remained scheduled for December. The customer was not named.",
+    },
+    {
+        "url": "https://industry.example.test/assembly-check",
+        "title": "Independent site visit finds Aster assembly line still being commissioned",
+        "published": "2026-12-01",
+        "kind": "news",
+        "origin_hint": "industry-site-visit",
+        "text": "SYNTHETIC DEMO. Industry Ledger visited Aster Compute's assembly site on December 1, 2026. Our reporter observed equipment testing; commercial shipments had not started. The company declined to provide a revised shipment date. This report is based on our own site visit, not on a press release.",
+    },
+    {
+        "url": "https://aster.example.test/december-update",
+        "title": "Aster moves shipments to February and lowers revenue outlook",
+        "published": "2026-12-16",
+        "kind": "issuer",
+        "origin_hint": "aster-december",
+        "text": "SYNTHETIC DEMO. On December 16, 2026, Aster Compute announced: Initial shipments from the new assembly line are now expected in February 2027, rather than December 2026. We are lowering our annual revenue outlook from $120 million to $105 million. Management attributed the revision to commissioning delays. The company did not announce cancellation of the line or identify any cancelled customer contracts.",
+    },
+    {
+        "url": "https://wire.example.test/aster-update",
+        "title": "Aster lowers outlook, citing its December 16 statement",
+        "published": "2026-12-16",
+        "kind": "news",
+        "origin_hint": "aster-december",
+        "text": "SYNTHETIC DEMO. According to Aster Compute's December 16 press release, initial shipments are now expected in February 2027. The company lowered its annual revenue outlook from $120 million to $105 million. This article reproduces the company's statement and contains no independent verification.",
+    },
+    {
+        "url": "https://customer.example.test/delivery-confirmation",
+        "title": "Customer confirms Aster delivery schedule has moved",
+        "published": "2026-12-17",
+        "kind": "counterparty",
+        "origin_hint": "customer-own-statement",
+        "text": "SYNTHETIC DEMO. On December 17, 2026, North Harbor Labs stated: We received a revised February 2027 delivery schedule from Aster Compute for our equipment order. Our order remains active and has not been cancelled. This is the customer's own statement. North Harbor did not comment on Aster's total revenue outlook.",
+    },
+    {
+        "url": "https://rumor.example.test/cancellation",
+        "title": "Unconfirmed report claims Aster customer cancelled its order",
+        "published": "2026-12-17",
+        "kind": "news",
+        "origin_hint": "anonymous-rumor",
+        "text": "SYNTHETIC DEMO. Market Whisper claims that North Harbor Labs cancelled its Aster Compute equipment order. The claim is attributed to one unnamed person; no documents or direct customer quotes are provided. North Harbor's December 17 public statement instead says its order remains active and has not been cancelled. The cancellation claim is disputed.",
+    },
+]

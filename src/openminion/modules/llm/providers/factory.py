@@ -124,12 +124,10 @@ def build_runtime_llm_handle(
             f"Failed to import llm module runtime components: {exc}"
         ) from exc
 
-    bridge_provider_name, model, provider_payload = (
-        _provider_settings_for_llmctl_bridge(
-            config,
-            provider_name,
-            env=provider_env,
-        )
+    bridge_provider_name, model, provider_payload = _provider_settings(
+        config,
+        provider_name,
+        env=provider_env,
     )
     provider_payload["__env__"] = resolve_environment_config(
         env=provider_env
@@ -151,7 +149,11 @@ def build_runtime_llm_handle(
         model=model,
         provider_payload=provider_payload,
         max_retries=(
-            0 if bridge_provider_name == "cortensor" or is_cortensor_portal else 2
+            0
+            if bridge_provider_name == "cortensor"
+            or is_cortensor_portal
+            or provider_payload.get("auth_mode") == "chatgpt"
+            else 2
         ),
     )
 
@@ -177,7 +179,11 @@ def build_runtime_llm_handle(
         tool_call_strategy=tool_call_strategy,
         retry_override_policy=behavior_profile.retry_override_policy,
         provider_retry_max_attempts=(
-            1 if bridge_provider_name == "cortensor" or is_cortensor_portal else None
+            1
+            if bridge_provider_name == "cortensor"
+            or is_cortensor_portal
+            or provider_payload.get("auth_mode") == "chatgpt"
+            else None
         ),
         service_vendor=(
             behavior_profile.provider_identity.service_vendor
@@ -224,12 +230,10 @@ def _build_llmctl_bridge_provider(
     env: Mapping[str, str],
 ) -> LLMProvider:
     del logger
-    bridge_provider_name, model, provider_payload = (
-        _provider_settings_for_llmctl_bridge(
-            config,
-            provider_name,
-            env=env,
-        )
+    bridge_provider_name, model, provider_payload = _provider_settings(
+        config,
+        provider_name,
+        env=env,
     )
     provider_payload["__env__"] = resolve_environment_config(env=env).snapshot()
     return LLMCTLBridgeProvider(
@@ -435,3 +439,15 @@ def _as_positive_int(value, *, default: int) -> int:
     if parsed <= 0:
         return int(default)
     return parsed
+
+
+def _provider_settings(
+    config: OpenMinionConfig, provider_name: str, *, env: Mapping[str, str]
+) -> tuple[str, str, dict[str, Any]]:
+    settings = config.module_configs.get("chatgpt", {})
+    if provider_name.strip().lower() == "openai" and settings.get("enabled") is True:
+        from .openai.chatgpt.config import provider_settings
+
+        payload = provider_settings(settings, asdict(config.providers.openai))
+        return ("openai", str(payload["model"]), payload)
+    return _provider_settings_for_llmctl_bridge(config, provider_name, env=env)

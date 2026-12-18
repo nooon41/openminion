@@ -11,7 +11,8 @@ from .cortensor.adapter import CortensorProvider, cortensor_provider
 from .echo.adapter import EchoProvider, echo_provider
 from .groq.adapter import GroqProvider, groq_provider
 from .ollama.adapter import OllamaProvider, ollama_provider
-from .openai.adapter import OpenAIProvider, openai_provider
+from .openai.adapter import OpenAIProvider
+from .openai.chatgpt.provider import openai_provider
 from .openrouter.adapter import OpenRouterProvider, openrouter_provider
 
 __all__ = [
